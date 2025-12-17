@@ -1,0 +1,5 @@
+com\example\analyticsservice\config\FeignConfig.class
+com\example\analyticsservice\config\MongoConfig.class
+com\example\analyticsservice\config\FeignErrorDecoder.class
+com\example\analyticsservice\AnalyticsServiceApplication.class
+com\example\analyticsservice\dto\task\TaskDto.class

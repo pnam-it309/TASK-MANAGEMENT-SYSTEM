@@ -1,0 +1,75 @@
+server:
+  port: 8084
+  servlet:
+    context-path: /monitoring
+
+spring:
+  application:
+    name: monitoring-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/monitoring_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Actuator Configuration
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health,info,prometheus,metrics
+    endpoint:
+      health:
+        show-details: always
+      metrics:
+        enabled: true
+    metrics:
+      export:
+        prometheus:
+          enabled: true
+      distribution:
+        percentiles-histogram:
+          http.server.requests: true
+        percentiles:
+          http.server.requests: 0.5,0.75,0.9,0.95,0.99
+        minimum-expected-value:
+          http.server.requests: 10ms
+        maximum-expected-value:
+          http.server.requests: 2000ms
+    web:
+      server:
+        request:
+          autotime:
+            enabled: true
+
+# Custom Monitoring Configuration
+monitoring:
+  alert:
+    email:
+      enabled: true
+      from: monitoring@example.com
+      to: admin@example.com
+    slack:
+      enabled: false
+      webhook-url: ""
+      channel: "#monitoring-alerts"
+  threshold:
+    response-time-ms: 1000
+    error-rate-percent: 5
+    db-connection-pool-utilization-percent: 80
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.example.monitoringservice: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

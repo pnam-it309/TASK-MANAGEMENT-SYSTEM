@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{emails/layout/base :: layout(~{::title}, ~{::content})">
+<head>
+    <title>New Task Assigned: [[${title}]]</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div th:replace="~{emails/fragments/notification-content}">
+            <!-- Default content if the fragment is not replaced -->
+        </div>
+        
+        <div class="task-details" th:if="${taskDetails}">
+            <h3>Task Details</h3>
+            <p><strong>Title:</strong> <span th:text="${taskDetails.title}">Task Title</span></p>
+            <p><strong>Due Date:</strong> <span th:text="${#temporals.format(taskDetails.dueDate, 'MMM dd, yyyy')}">Due Date</span></p>
+            <p><strong>Priority:</strong> <span th:text="${taskDetails.priority}">Priority</span></p>
+            <p th:if="${taskDetails.description}">
+                <strong>Description:</strong><br>
+                <span th:text="${taskDetails.description}">Task description</span>
+            </p>
+        </div>
+        
+        <div class="actions" th:if="${entityId}">
+            <a th:href="${'https://your-app.com/tasks/' + entityId}" class="button">View Task</a>
+        </div>
+    </div>
+</body>
+</html>
