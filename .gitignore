@@ -1,0 +1,5 @@
+# Java
+target/
+*.jar
+*.war
+*.class
